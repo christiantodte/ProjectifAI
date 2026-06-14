@@ -1,0 +1,47 @@
+{
+  "$schema": "https://aka.ms/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "projectifAI",
+  "namespace": "projectifai",
+  "description_for_human": "Analyze project documents, create Azure DevOps work structures, and match people to tasks by skills.",
+  "description_for_model": "Use this plugin when users ask to analyze project documents, create Azure DevOps epics, features, user stories, or tasks, match people to tasks using skill evidence, preview DevOps work items, or sync confirmed work items through the configured DevOps MCP bridge. DevOps sync is consequential and must only run after explicit user confirmation.",
+  "capabilities": {
+    "conversation_starters": [
+      {
+        "title": "Create DevOps plan",
+        "text": "Analyze project documents and create an Azure DevOps-ready work breakdown."
+      }
+    ]
+  },
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "None"
+      },
+      "spec": {
+        "url": "https://projectifai.example.com/openapi.yaml",
+        "progress_style": "ShowUsageWithInputAndOutput"
+      },
+      "run_for_functions": [
+        "scanProjectDocuments",
+        "createDevOpsStructure",
+        "syncDevOpsStructure"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "scanProjectDocuments",
+      "description": "Analyze project documents with knowledge-base grounding and return findings, owners, blockers, deadlines, and evidence."
+    },
+    {
+      "name": "createDevOpsStructure",
+      "description": "Create Azure DevOps-ready work-item candidates with required skills and suggested assignees."
+    },
+    {
+      "name": "syncDevOpsStructure",
+      "description": "Dry-run or submit generated work items through the configured DevOps MCP bridge. Submitting is consequential unless dryRun is true."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+﻿name,email,role,team,preferred_channel,backup_owner
+Maya Schneider,maya.schneider@contoso.example,Project Owner,Program Management,teams,Leon Hartmann
+Leon Hartmann,leon.hartmann@contoso.example,Executive Sponsor,Leadership,email,Maya Schneider
+Alex Kim,alex.kim@contoso.example,Engineering Lead,Portal Engineering,teams,Marta Silva
+Marta Silva,marta.silva@contoso.example,API Inventory Owner,Portal Engineering,teams,Alex Kim
+Priya Rao,priya.rao@contoso.example,Security Lead,Security,teams,Maya Schneider
+Daniel Weber,daniel.weber@contoso.example,Legal Lead,Legal,email,Nora Klein
+Nora Klein,nora.klein@contoso.example,Privacy Contact,Privacy,email,Daniel Weber
+Hannah Lee,hannah.lee@contoso.example,Procurement Contact,Procurement,email,Daniel Weber
+Sofia Marin,sofia.marin@contoso.example,Content Migration Lead,Partner Success,teams,Maya Schneider
+
+

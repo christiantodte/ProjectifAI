@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Avery Johnson",
+    "role": "Azure DevOps Lead",
+    "contact": "avery@example.com",
+    "capacity": "available",
+    "skills": ["azure-devops", "project-management", "testing"]
+  },
+  {
+    "name": "Maya Schneider",
+    "role": "Security Engineer",
+    "contact": "maya@example.com",
+    "capacity": "medium",
+    "skills": ["security", "api", "testing"]
+  },
+  {
+    "name": "Jonas Weber",
+    "role": "Integration Engineer",
+    "contact": "jonas@example.com",
+    "capacity": "available",
+    "skills": ["api", "mcp", "backend", "data-analysis"]
+  },
+  {
+    "name": "Priya Rao",
+    "role": "Copilot UX Engineer",
+    "contact": "priya@example.com",
+    "capacity": "high",
+    "skills": ["frontend", "copilot", "data-analysis"]
+  }
+]

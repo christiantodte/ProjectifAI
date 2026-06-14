@@ -1,0 +1,132 @@
+openapi: 3.0.3
+info:
+  title: projectifAI DevOps Structuring Action API
+  version: 1.0.0
+  description: Analyze project documents, retrieve knowledge-base context, create Azure DevOps-ready work structures, match people by skills, and optionally sync through a configured DevOps MCP bridge.
+servers:
+  - url: https://projectifai.example.com
+    description: Replace with the deployed projectifAI action host.
+  - url: http://127.0.0.1:8787
+    description: Local development host.
+paths:
+  /scan:
+    post:
+      operationId: scanProjectDocuments
+      summary: Analyze source project documents
+      description: Scans project documents, retrieves Foundry IQ context, and returns project findings with owners, blockers, deadlines, and source evidence.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectScanRequest"
+      responses:
+        "200":
+          description: Project scan report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectReport"
+  /plan:
+    post:
+      operationId: createDevOpsStructure
+      summary: Create an Azure DevOps work-item structure
+      description: Converts document findings into Epic, User Story, and Task candidates with required skills and suggested people matches.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DevOpsPlanRequest"
+      responses:
+        "200":
+          description: DevOps work-item plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectReport"
+  /devops/sync:
+    post:
+      operationId: syncDevOpsStructure
+      summary: Dry-run or submit work items to Azure DevOps
+      description: Dry-runs by default. When execute mode is explicitly enabled and a bridge URL is configured, submits generated work items to a DevOps MCP bridge.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DevOpsSyncRequest"
+      responses:
+        "200":
+          description: DevOps sync result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectReport"
+components:
+  schemas:
+    ProjectScanRequest:
+      type: object
+      properties:
+        paths:
+          type: array
+          items:
+            type: string
+          description: Project document files or folders visible to the action host.
+        now:
+          type: string
+          format: date-time
+        foundrySearchEndpoint:
+          type: string
+          description: Optional Azure AI Search endpoint. Prefer server-side PROJECTIFAI_FOUNDRY_SEARCH_ENDPOINT.
+        foundryKnowledgeBase:
+          type: string
+          description: Optional Foundry IQ knowledge base name. Prefer server-side PROJECTIFAI_FOUNDRY_KNOWLEDGE_BASE.
+        foundryOutputMode:
+          type: string
+          enum: [answerSynthesis, extractiveData]
+        foundryReasoningEffort:
+          type: string
+          enum: [minimum, low, medium]
+    DevOpsPlanRequest:
+      allOf:
+        - $ref: "#/components/schemas/ProjectScanRequest"
+        - type: object
+          properties:
+            projectName:
+              type: string
+            areaPath:
+              type: string
+            iterationPath:
+              type: string
+            peopleSkills:
+              type: string
+              description: Path to a JSON list of people, skills, contacts, and capacity visible to the action host.
+    DevOpsSyncRequest:
+      allOf:
+        - $ref: "#/components/schemas/DevOpsPlanRequest"
+        - type: object
+          properties:
+            dryRun:
+              type: boolean
+              default: true
+            devopsBridgeUrl:
+              type: string
+              description: Optional MCP bridge URL. Prefer server-side PROJECTIFAI_DEVOPS_MCP_BRIDGE_URL.
+    ProjectReport:
+      type: object
+      properties:
+        agent:
+          type: string
+        generated_at:
+          type: string
+        summary:
+          type: object
+        findings:
+          type: array
+          items:
+            type: object
+        devops_structure:
+          type: object
+        devops_sync:
+          type: object

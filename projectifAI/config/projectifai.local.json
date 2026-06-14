@@ -1,0 +1,20 @@
+{
+  "actionHost": {
+    "host": "127.0.0.1",
+    "port": 8787,
+    "baseUrl": "http://127.0.0.1:8787"
+  },
+  "foundryIq": {
+    "searchEndpointEnv": "PROJECTIFAI_FOUNDRY_SEARCH_ENDPOINT",
+    "knowledgeBaseEnv": "PROJECTIFAI_FOUNDRY_KNOWLEDGE_BASE",
+    "apiKeyEnv": "PROJECTIFAI_FOUNDRY_API_KEY",
+    "bearerTokenEnv": "PROJECTIFAI_FOUNDRY_BEARER_TOKEN",
+    "querySourceAuthorizationEnv": "PROJECTIFAI_FOUNDRY_QUERY_SOURCE_AUTHORIZATION"
+  },
+  "devops": {
+    "bridgeUrlEnv": "PROJECTIFAI_DEVOPS_MCP_BRIDGE_URL",
+    "defaultProjectName": "Imported Project",
+    "peopleSkills": "samples/people_skills.json",
+    "dryRunByDefault": true
+  }
+}

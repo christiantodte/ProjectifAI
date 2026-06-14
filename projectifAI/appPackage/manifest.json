@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.22/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.22",
+  "version": "1.0.0",
+  "id": "1f7a8d43-9b67-4db1-bfb3-6f38d77bb210",
+  "developer": {
+    "name": "projectifAI",
+    "websiteUrl": "https://example.com/projectifai",
+    "privacyUrl": "https://example.com/projectifai/privacy",
+    "termsOfUseUrl": "https://example.com/projectifai/terms"
+  },
+  "name": {
+    "short": "projectifAI",
+    "full": "projectifAI DevOps Structure Agent"
+  },
+  "description": {
+    "short": "Turns project documents into Azure DevOps work structures.",
+    "full": "projectifAI analyzes project documents, retrieves knowledge-base context, creates Azure DevOps-ready epics, stories, and tasks, and recommends assignees based on skill evidence."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#0F766E",
+  "validDomains": [
+    "projectifai.example.com"
+  ],
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "projectifAIDevOpsAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

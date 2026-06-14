@@ -1,0 +1,10 @@
+﻿deliverable_id,title,owner,due_date,status,dependency,reminder_channel
+CPL-D001,Security questionnaire,Priya Rao,2026-06-14,at_risk,API inventory,teams
+CPL-D002,Legal review package,Daniel Weber,2026-06-15,blocked,DPA appendix and API inventory,email
+CPL-D003,Identity pilot test,Alex Kim,2026-06-18,at_risk,B2B test tenant access,teams
+CPL-D004,Content migration dry run,Sofia Marin,2026-06-21,at_risk,Source folder ownership,teams
+CPL-D005,Support escalation playbook,,2026-06-24,not_started,Service desk input,email
+CPL-D006,Data retention decision,Nora Klein,2026-06-26,pending,Legal/privacy alignment,email
+CPL-D007,Pilot readiness deck,Maya Schneider,2026-06-28,planned,All workstream updates,teams
+
+

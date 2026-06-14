@@ -1,0 +1,40 @@
+﻿[
+  {
+    "risk_id": "CPL-R001",
+    "title": "Legal package misses submission date",
+    "severity": "high",
+    "owner": "Daniel Weber",
+    "due_date": "2026-06-15",
+    "trigger": "DPA appendix not received by 2026-06-11",
+    "mitigation": "Escalate procurement and send partial package with API inventory."
+  },
+  {
+    "risk_id": "CPL-R002",
+    "title": "Security questionnaire incomplete",
+    "severity": "high",
+    "owner": "Priya Rao",
+    "due_date": "2026-06-14",
+    "trigger": "API inventory missing external processors",
+    "mitigation": "Use engineering partial inventory and mark unknown processors as launch blockers."
+  },
+  {
+    "risk_id": "CPL-R003",
+    "title": "Identity pilot cannot start",
+    "severity": "medium",
+    "owner": "Alex Kim",
+    "due_date": "2026-06-18",
+    "trigger": "B2B test tenant access not confirmed by 2026-06-13",
+    "mitigation": "Escalate IT ticket and prepare fallback test account flow."
+  },
+  {
+    "risk_id": "CPL-R004",
+    "title": "Support escalation playbook has no owner",
+    "severity": "high",
+    "owner": "",
+    "due_date": "2026-06-24",
+    "trigger": "No named owner by 2026-06-10",
+    "mitigation": "Maya Schneider assigns interim owner and schedules review with service desk."
+  }
+]
+
+
